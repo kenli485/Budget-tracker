@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PocketPlan, a simple and friendly budget tracker for kids."><title>PocketPlan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="updates.css"><link rel="stylesheet" href="due-date.css"><link rel="stylesheet" href="goals.css"><link rel="stylesheet" href="fun.css"><link rel="stylesheet" href="celebration.css"><link rel="stylesheet" href="reward.css">
+</head>
+<body>
+  <header class="topbar simple-header"><a class="brand" href="#" aria-label="PocketPlan home"><span class="brand-mark" aria-hidden="true">P</span><span>PocketPlan</span></a><div class="avatar" aria-label="Your profile">P</div></header>
+  <main>
+    <section class="welcome savings-hero">
+      <div class="hero-copy"><p class="eyebrow" id="todayLabel"></p><h1>Watch your savings grow.</h1><p>Every dollar you set aside brings your next big thing closer.</p><button class="primary-button" id="openTransaction">Spend money</button></div>
+      <div class="savings-jar" id="moneyJar" aria-label="Goal progress jar">
+        <span class="jar-sparkle sparkle-a" aria-hidden="true">✦</span><span class="jar-sparkle sparkle-b" aria-hidden="true">✧</span>
+        <div class="jar-lid"><i></i><i></i><i></i></div>
+        <div class="jar-body">
+          <div class="jar-glint"></div>
+          <div class="coin-bed" id="jarFill" aria-hidden="true"></div>
+          <div class="tape-label"><span id="jarPercent">0%</span><small>saved</small></div>
+        </div>
+        <div class="jar-copy"><strong id="jarTitle">Your savings jar</strong><span id="jarMessage">Add a goal to start filling it.</span></div>
+      </div>
+    </section>
+    <section class="summary-grid" aria-label="Money summary">
+      <article class="balance-card"><div class="card-topline"><span class="card-label">YOUR BALANCE</span><span class="round-icon">$</span></div><div class="balance-row"><div><p class="money" id="balanceAmount">$0.00</p><p class="delta">Your available money</p></div></div><button class="light-button" id="addBalance">+ Add to balance</button></article>
+      <article class="due-card"><div class="card-topline"><span class="card-label">DUE SOON</span><span class="round-icon warm">&#9635;</span></div><p class="money dark" id="dueTotal">$0.00</p><p class="muted" id="dueSummary">Nothing due yet</p><div class="due-list" id="dueList"></div><div class="empty-state" id="dueEmpty">Add something you need to pay for.</div><button class="outline-button" id="addDue">+ Add something due</button></article>
+      <article class="goal-card"><div class="card-topline"><span class="card-label">YOUR GOALS</span><span class="round-icon gold">&#9733;</span></div><div class="goals-list" id="goalsList"></div><div class="empty-state" id="goalsEmpty">Add something exciting to save for.</div><button class="outline-button" id="addGoal">+ Add a goal</button></article>
+    </section>
+    <section class="activity-section"><div class="section-heading"><div><h2>Recent activity</h2><p>See where your money went</p></div></div><div class="activity-list" id="activityList"></div><div class="empty-state wide" id="activityEmpty">Your money moves will show up here.</div></section>
+    <section class="tip-card"><span class="tip-icon">&#128161;</span><div><p class="eyebrow">MONEY TIP OF THE DAY</p><h3>Wait one day before buying something you want.</h3><p>If you still want it tomorrow, it might be worth it!</p></div><span class="sparkles" aria-hidden="true">&#10022; &#10023;</span></section>
+  </main>
+  <div class="modal-backdrop" id="setupModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><p class="eyebrow">WELCOME TO POCKETPLAN</p><h2 id="setupTitle">Let's set up your money</h2><p class="modal-intro">Start with how much money you have right now. You can change everything later.</p><form id="setupForm"><label>Your name (optional)<input id="setupName" maxlength="20" placeholder="Your name"></label><label>Your starting balance<div class="amount-input"><span>$</span><input id="setupBalance" required type="number" min="0" step="0.01" placeholder="0.00"></div></label><button class="primary-button full" type="submit">Start my plan</button></form></section></div>
+  <div class="modal-backdrop" id="transactionModal" hidden><section class="modal"><button class="modal-close" data-close="transactionModal" aria-label="Close">&times;</button><p class="eyebrow">NEW SPENDING</p><h2>What did you spend?</h2><form id="transactionForm"><label>Reason for spending<input id="transactionName" required maxlength="30" placeholder="Snack with friends"></label><label>Amount spent<div class="amount-input"><span>$</span><input id="transactionAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></div></label><button class="primary-button full">Save spending</button></form></section></div>
+  <div class="modal-backdrop" id="balanceModal" hidden><section class="modal"><button class="modal-close" data-close="balanceModal" aria-label="Close">&times;</button><p class="eyebrow">MONEY IN</p><h2>Add to your balance</h2><form id="balanceForm"><label>How much are you adding?<div class="amount-input"><span>$</span><input id="balanceInput" required type="number" min="0.01" step="0.01" placeholder="0.00"></div></label><button class="primary-button full">Add money</button></form></section></div>
+  <div class="modal-backdrop" id="dueModal" hidden><section class="modal"><button class="modal-close" data-close="dueModal" aria-label="Close">&times;</button><p class="eyebrow">NEW PAYMENT</p><h2>What do you need to pay?</h2><form id="dueForm"><label>What is it?<input id="dueName" required maxlength="30" placeholder="Game pass"></label><label>How much?<div class="amount-input"><span>$</span><input id="dueAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></div></label><label>When is it due?<input id="dueDate" required type="date"></label><button class="primary-button full">Add payment</button></form></section></div>
+  <div class="modal-backdrop" id="goalModal" hidden><section class="modal"><button class="modal-close" data-close="goalModal" aria-label="Close">&times;</button><p class="eyebrow">NEW SAVINGS GOAL</p><h2>What are you saving for?</h2><form id="goalForm"><input id="goalEditIndex" type="hidden" value=""><label>Goal name<input id="goalName" required maxlength="30" placeholder="New headphones"></label><label>How much does it cost?<div class="amount-input"><span>$</span><input id="goalAmount" required type="number" min="0.01" step="0.01" placeholder="0.00"></div></label><label>Target date (optional)<input id="goalDate" type="date"></label><button class="primary-button full">Save goal</button></form></section></div>
+  <div class="goal-celebration" id="goalCelebration" aria-live="assertive" aria-hidden="true"><div class="celebration-message">You did it!</div><div class="confetti-field" id="confettiField" aria-hidden="true"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div><script src="script.js"></script>
+</body></html>
